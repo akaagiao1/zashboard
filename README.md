@@ -14,46 +14,24 @@ Browser support
 - Safari 16.4 (released March 2023)
 - Not supported on iOS 16.4 jailbroken version.
 
-## **Online**
+## sing-box compatibility fork
 
-即将下线
-Going offline soon
+This fork preserves upstream v3.22.0, including the native sing-box gRPC-Web API and sing-box Clash API compatibility. It does not include upstream v3.23+ changes. Compatibility with future sing-box API changes is not guaranteed.
 
-## **Download**
+本分支基于上游 v3.22.0，保留 sing-box 原生 API 和 Clash API 兼容支持，移除了停止支持弹窗。未合入上游 v3.23 及之后的改动。
 
-You can download the zashboard files here:
+### Build and download
 
-> [!WARNING]
-> Support for sing-box has been removed. [Learn more about this
-> decision](./docs/sing-box-deprecation.md).
+Run `pnpm install --frozen-lockfile`, `pnpm type-check`, then `pnpm build`.
+The GitHub Actions workflow builds this branch and uploads a `sing-box-dashboard` artifact containing the static website. Download and extract it, then serve its contents with a static web server or your client's external UI directory.
 
-release:
+### Connecting
 
-- [dist.zip (7.81 MB)](https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip) – Includes better font-loading experience.
-- [dist-no-fonts.zip (1.44 MB)](https://github.com/Zephyruso/zashboard/releases/latest/download/dist-no-fonts.zip) – No fonts included, uses system fonts only.
-- [dist-cdn-fonts.zip (1.44 MB)](https://github.com/Zephyruso/zashboard/releases/latest/download/dist-cdn-fonts.zip) – Fonts loaded from unpkg.com, If you have trouble connecting to unpkg.com, **you may experience slow page loading**.
-- [dist-firasans-only.zip (1.67 MB)](https://github.com/Zephyruso/zashboard/releases/latest/download/dist-firasans-only.zip) – Only with FiraSans Font
-- [dist-misans-only.zip (3.54 MB)](https://github.com/Zephyruso/zashboard/releases/latest/download/dist-misans-only.zip) – Only with MiSans Font
-- [dist-pingfang-only.zip (3.25 MB)](https://github.com/Zephyruso/zashboard/releases/latest/download/dist-pingfang-only.zip) – Only with PingFang Font
-- [dist-sarasa-only.zip (3.67 MB)](https://github.com/Zephyruso/zashboard/releases/latest/download/dist-sarasa-only.zip) – Only with Sarasa Font
+In backend settings, enable the sing-box channel and enter the address and secret of your native sing-box API. The native channel uses gRPC-Web; use the Clash channel when connecting to sing-box's Clash-compatible API. The browser must be able to reach the backend, with compatible TLS and CORS settings.
 
-dev:
+Do not set the panel download URL to upstream's latest release: v3.23+ removed sing-box support. This fork's update check points to this repository.
 
-- [gh-pages.zip (7.81 MB)](https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip)
-- [gh-pages-no-fonts.zip (1.44 MB)](https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages-no-fonts.zip)
-- [gh-pages-cdn-fonts.zip (1.44 MB)](https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages-cdn-fonts.zip)
-- [gh-pages-firasans-only.zip (1.67 MB)](https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages-firasans-only.zip)
-- [gh-pages-misans-only.zip (3.54 MB)](https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages-misans-only.zip)
-- [gh-pages-pingfang-only.zip (3.25 MB)](https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages-pingfang-only.zip)
-- [gh-pages-sarasa-only.zip (3.67 MB)](https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages-sarasa-only.zip)
-
-## **Docker Setup**
-
-To run zashboard via Docker, use the following command:
-
-```
-docker run -d -p 80:80 ghcr.io/zephyruso/zashboard:latest
-```
+Original project: [Zephyruso/zashboard](https://github.com/Zephyruso/zashboard). Original MIT license and attribution are retained.
 
 ## Tips
 
